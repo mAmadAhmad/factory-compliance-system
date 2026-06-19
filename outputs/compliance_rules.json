@@ -1,0 +1,46 @@
+{
+  "facility_name": "KAFAOGLU METAL PLASTIK MAKINE SAN. VE TIC. A.S.",
+  "document_id": "KMP-OHS-POL-001",
+  "rules": [
+    {
+      "class_id": 0,
+      "behavior_domain": "Pedestrian Movement",
+      "unsafe_behavior": "Safe Walkway Violation",
+      "safe_behavior": "Safe Walkway",
+      "observable_indicator": "Person outside green floor markings",
+      "policy_section_ref": "Section 3.3.2",
+      "severity_tier": "HIGH",
+      "rationale": "The frequency of this behavior reflects a tendency among personnel to treat minor deviations from the walkway as inconsequential, which can lead to accidents."
+    },
+    {
+      "class_id": 1,
+      "behavior_domain": "Equipment Interaction",
+      "unsafe_behavior": "Unauthorized Intervention",
+      "safe_behavior": "Authorized Intervention",
+      "observable_indicator": "Person interacting with equipment without green vest or required safety equipment",
+      "policy_section_ref": "Section 4.3.2",
+      "severity_tier": "CRITICAL",
+      "rationale": "The green safety vest is the primary and most readily observable indicator of authorization status, and any person seen interacting with equipment who is not wearing the green vest must be assumed to be performing an Unauthorized Intervention."
+    },
+    {
+      "class_id": 2,
+      "behavior_domain": "Electrical Panel Management",
+      "unsafe_behavior": "Opened Panel Cover",
+      "safe_behavior": "Closed Panel Cover",
+      "observable_indicator": "Panel cover in open position during production operations",
+      "policy_section_ref": "Section 5.2.2",
+      "severity_tier": "HIGH",
+      "rationale": "Leaving a panel cover open, even when doing so feels like a minor or temporary oversight, is classified as an unsafe behavior under this Manual."
+    },
+    {
+      "class_id": 3,
+      "behavior_domain": "Forklift Load Management",
+      "unsafe_behavior": "Carrying Overload with Forklift",
+      "safe_behavior": "Safe Carrying",
+      "observable_indicator": "3 or more blocks on forklift forks",
+      "policy_section_ref": "Section 6.3.2",
+      "severity_tier": "CRITICAL",
+      "rationale": "The block count threshold is unambiguous: two blocks or fewer is safe; three blocks or more is an overload, and any observed forklift load of three or more standardized blocks will be treated as a Carrying Overload with Forklift event."
+    }
+  ]
+}
