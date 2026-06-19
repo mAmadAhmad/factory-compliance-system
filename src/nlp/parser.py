@@ -31,19 +31,25 @@ class PolicyParser:
             "Map sections containing 'WARNING' to HIGH severity, and 'CRITICAL SAFETY NOTICE' to CRITICAL. "
             "Do not include any extra root keys."
         )
+
+        try: 
         
-        chat_completion = self.client.chat.completions.create(
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": f"Extract the rules from this policy text:\n\n{raw_policy_text}"}
-            ],
-            model="llama-3.3-70b-versatile",
-            response_format={"type": "json_object"},
-            temperature=0.0
-        )
-        
-        response_content = chat_completion.choices[0].message.content
-        validated_data = PolicySchema.model_validate_json(response_content)
+            chat_completion = self.client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": f"Extract the rules from this policy text:\n\n{raw_policy_text}"}
+                ],
+                model="llama-3.3-70b-versatile",
+                response_format={"type": "json_object"},
+                temperature=0.0
+            )
+            
+            response_content = chat_completion.choices[0].message.content
+            validated_data = PolicySchema.model_validate_json(response_content)
+
+        except Exception as e:
+            print(f"Error during LLM inference or schema validation: {e}")
+            return
         
         os.makedirs(os.path.dirname(self.output_json_path), exist_ok=True)
         with open(self.output_json_path, "w", encoding="utf-8") as f:
